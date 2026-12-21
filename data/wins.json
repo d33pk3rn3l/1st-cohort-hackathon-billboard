@@ -1,0 +1,62 @@
+[
+  {
+    "id": "liftoff-zodipol-1",
+    "event": "Project Liftoff",
+    "project": "Zodipol",
+    "amount": 1000,
+    "currency": "CHF",
+    "date": "14.10.",
+    "icon": "rocket",
+    "team": ["1st Cohort"],
+    "note": "First bag secured. Immediately priced in Mensa menus.",
+    "link": null
+  },
+  {
+    "id": "liftoff-cp3-zodipol",
+    "event": "Project Liftoff Checkpoint #3",
+    "project": "Zodipol",
+    "amount": 5000,
+    "currency": "CHF",
+    "date": "11.12.",
+    "icon": "beacon",
+    "team": ["1st Cohort"],
+    "note": "Checkpoint #3 cleared. Five crisp purple bills acquired.",
+    "link": null
+  },
+  {
+    "id": "liftoff-opta-1",
+    "event": "Project Liftoff",
+    "project": "OpTA",
+    "amount": 1000,
+    "currency": "CHF",
+    "date": null,
+    "icon": "satellite",
+    "team": ["1st Cohort"],
+    "note": "Orbit stabilized, funding acquired, caffeine levels critical.",
+    "link": null
+  },
+  {
+    "id": "liftoff-cp5-opta",
+    "event": "Project Liftoff Checkpoint #5",
+    "project": "OpTA",
+    "amount": 5000,
+    "currency": "CHF",
+    "date": null,
+    "icon": "trophy",
+    "team": ["1st Cohort"],
+    "note": "Checkpoint #5 secured. That's half a space-grade M4 bolt.",
+    "link": null
+  },
+  {
+    "id": "starlab-starwash",
+    "event": "Starlab Space Mission Hackathon",
+    "project": "StarWash",
+    "amount": 1000,
+    "currency": "CHF",
+    "date": null,
+    "icon": "washer",
+    "team": ["1st Cohort"],
+    "note": "Cleanest laundry in Low Earth Orbit. Spin cycle: nominal.",
+    "link": null
+  }
+]

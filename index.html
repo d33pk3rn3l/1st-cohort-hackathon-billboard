@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1st Cohort Hackathon Billboard — ETH Space Systems</title>
+  <meta
+    name="description"
+    content="Satirical hackathon prize stacker for the 1st cohort of MSc Space Systems at ETH Zurich. Auto-summed from data/wins.json with a pixel shrine, zero-G cash module, rocket stacker, and unhinged Y2K mode."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Cpath d='M16 4l5 10v8l-5 4-5-4v-8z' fill='%23f8fafc'/%3E%3Cpath d='M16 4l3 6h-6z' fill='%23ef4444'/%3E%3Ccircle cx='16' cy='15' r='2.5' fill='%2338bdf8'/%3E%3Cpath d='M13 24l3 5 3-5z' fill='%23fbbf24'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bungee&family=Comic+Neue:wght@700&family=JetBrains+Mono:wght@500;700;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/shrine.css" />
+  <link rel="stylesheet" href="./css/zerog.css" />
+  <link rel="stylesheet" href="./css/y2k.css" />
+</head>
+<body class="mode-shrine">
+  <canvas id="cash-rain-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="#shrine" class="brand-link" id="brand-home">
+          <span class="brand-mark" aria-hidden="true">🚀</span>
+          <span class="brand-text">
+            <span class="brand-title">COHORT 01</span>
+            <span class="brand-sub">ETH Space Systems</span>
+          </span>
+        </a>
+        <div class="header-total-pill" id="header-total" title="Live total from data/wins.json">
+          <span class="pill-label">STACK</span>
+          <span class="pill-value" id="header-total-value">CHF —</span>
+        </div>
+      </div>
+
+      <nav class="tab-nav" aria-label="Billboard modes" role="tablist">
+        <button
+          type="button"
+          class="tab-btn is-active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-shrine"
+          id="tab-btn-shrine"
+          data-tab="shrine"
+        >
+          <span class="tab-icon" aria-hidden="true">🕹️</span>
+          <span class="tab-label">Pixel Shrine</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-zerog"
+          id="tab-btn-zerog"
+          data-tab="zerog"
+        >
+          <span class="tab-icon" aria-hidden="true">🛸</span>
+          <span class="tab-label">Zero-G Module</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-y2k"
+          id="tab-btn-y2k"
+          data-tab="y2k"
+        >
+          <span class="tab-icon" aria-hidden="true">💎</span>
+          <span class="tab-label">Full Y2K</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="action-btn rain-btn" id="btn-make-rain" title="Unleash Swiss cash">
+          <span aria-hidden="true">💸</span>
+          <span class="action-label">Make It Rain</span>
+        </button>
+        <button
+          type="button"
+          class="action-btn sfx-btn"
+          id="btn-sfx-toggle"
+          aria-pressed="false"
+          title="Toggle retro sound effects"
+        >
+          <span id="sfx-icon" aria-hidden="true">🔇</span>
+          <span class="action-label" id="sfx-label">SFX Off</span>
+        </button>
+        <a
+          class="action-btn add-win-btn"
+          id="btn-add-win-header"
+          href="https://github.com/d33pk3rn3l/1st-cohort-hackathon-billboard/edit/main/data/wins.json"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Add a win via PR to data/wins.json"
+        >
+          <span aria-hidden="true">+</span>
+          <span class="action-label">Add Win</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="app-main">
+    <div id="load-error" class="load-error" hidden>
+      Could not load <code>./data/wins.json</code>. Check console or try refreshing.
+    </div>
+
+    <!-- TAB 1: SPACE LAB PIXEL SHRINE -->
+    <section
+      id="panel-shrine"
+      class="tab-panel is-active"
+      role="tabpanel"
+      aria-labelledby="tab-btn-shrine"
+      data-panel="shrine"
+    ></section>
+
+    <!-- TAB 2: ZERO-G CASH MODULE + STACK & LAUNCH -->
+    <section
+      id="panel-zerog"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-btn-zerog"
+      data-panel="zerog"
+      hidden
+    ></section>
+
+    <!-- TAB 3: UNHINGED FULL Y2K SHRINE -->
+    <section
+      id="panel-y2k"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-btn-y2k"
+      data-panel="y2k"
+      hidden
+    ></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>
+        1st Cohort MSc Space Systems · ETH Zurich · Satirical side-quest tracker powered by
+        <code>data/wins.json</code>
+      </p>
+      <p class="footer-links">
+        <a
+          href="https://github.com/d33pk3rn3l/1st-cohort-hackathon-billboard"
+          target="_blank"
+          rel="noopener noreferrer"
+        >GitHub Repo</a>
+        ·
+        <a
+          href="https://github.com/d33pk3rn3l/1st-cohort-hackathon-billboard/edit/main/data/wins.json"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Add a Win via PR</a>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

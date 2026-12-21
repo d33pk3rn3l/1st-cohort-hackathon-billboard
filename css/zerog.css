@@ -1,0 +1,324 @@
+/* Tab 2: Zero-G Cash Space Module & Stack the Bag -> Launch the Rocket */
+.zerog-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 16px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.zerog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.96), rgba(11, 18, 32, 0.98));
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+}
+
+.zerog-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: #22d3ee;
+  text-transform: uppercase;
+  margin: 0 0 4px;
+}
+
+.zerog-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+  color: #f8fafc;
+}
+
+.zerog-sub {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
+.submode-switch {
+  display: flex;
+  gap: 6px;
+  background: rgba(2, 6, 23, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.submode-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #94a3b8;
+  font-weight: 700;
+  font-size: 0.84rem;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.submode-btn:hover {
+  color: #f8fafc;
+}
+
+.submode-btn.is-active {
+  background: rgba(34, 211, 238, 0.18);
+  border-color: rgba(34, 211, 238, 0.52);
+  color: #cffafe;
+}
+
+.submode-btn[data-submode="stack"].is-active {
+  background: rgba(251, 146, 60, 0.2);
+  border-color: rgba(251, 146, 60, 0.55);
+  color: #ffedd5;
+}
+
+.zerog-card {
+  background: rgba(11, 18, 32, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: 0 20px 44px rgba(2, 6, 23, 0.5);
+}
+
+.zerog-card[hidden] {
+  display: none !important;
+}
+
+.zerog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.gravity-pill {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.85);
+  color: #cbd5e1;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.gravity-pill.is-active {
+  background: rgba(34, 211, 238, 0.22);
+  border-color: rgba(34, 211, 238, 0.7);
+  color: #ecfeff;
+}
+
+.canvas-deck {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(34, 211, 238, 0.3);
+  background: #070d1a;
+}
+
+#zerog-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 960 / 520;
+  touch-action: none;
+  cursor: grab;
+}
+
+#zerog-canvas:active {
+  cursor: grabbing;
+}
+
+.deck-hint {
+  margin: 10px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+}
+
+/* Stack the Bag -> Launch the Rocket */
+.stack-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.72fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.stack-canvas-deck {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(251, 146, 60, 0.38);
+  background: #081226;
+}
+
+#stack-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 620 / 520;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.telemetry-panel {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.telemetry-heading {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: #fb923c;
+  text-transform: uppercase;
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.telem-box {
+  background: rgba(2, 6, 23, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 10px;
+  padding: 9px 10px;
+}
+
+.telem-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.telem-val {
+  font-family: var(--font-mono);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-top: 2px;
+}
+
+.telem-val.is-accent {
+  color: #22d3ee;
+}
+
+.telem-val.is-gold {
+  color: #fbbf24;
+}
+
+.stack-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.milestone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.milestone-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(2, 6, 23, 0.45);
+  color: #64748b;
+  border: 1px solid transparent;
+}
+
+.milestone-item.is-reached {
+  color: #d1fae5;
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.launch-summary {
+  background: linear-gradient(145deg, rgba(251, 146, 60, 0.16), rgba(34, 211, 238, 0.12));
+  border: 1px solid rgba(251, 191, 36, 0.48);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  color: #fef3c7;
+}
+
+.launch-summary[hidden] {
+  display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .stack-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .submode-switch {
+    width: 100%;
+  }
+
+  .submode-btn {
+    flex: 1 1 0;
+    text-align: center;
+    padding: 8px 8px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .zerog-wrap {
+    padding: 16px 12px 28px;
+  }
+
+  .zerog-header,
+  .zerog-card {
+    padding: 12px;
+  }
+
+  #zerog-canvas {
+    aspect-ratio: 4 / 3;
+  }
+
+  #stack-canvas {
+    aspect-ratio: 1 / 1.05;
+  }
+}
